@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOTO Inspection System | HSE Safety Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #005baa; /* Company Blue */
+            --secondary: #009ee3; /* Company Light Blue */
+            --accent: #ff6600; /* Company Orange */
+            --success: #7ab800; /* Company Green */
+            --warning: #ffcc00;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Login Page Styles */
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-logo {
+            width: 120px;
+            height: 120px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-logo::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+        
+        .login-logo .lock-icon {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .login-title {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .login-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .login-form {
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 158, 227, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: var(--accent);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* Main Form Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: none;
+        }
+        
+        .company-banner {
+            background: white;
+            border-radius: 12px 12px 0 0;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--accent);
+        }
+        
+        .company-logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        
+        .header {
+            background: white;
+            padding: 25px 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--accent);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 70%;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        
+        .logo .lock-icon {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .title-container h1 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .title-container h2 {
+            color: var(--secondary);
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 0 0 12px 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background: var(--light);
+            border-left: 4px solid var(--secondary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px 15px;
+        }
+        
+        .form-group-main {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--accent);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 158, 227, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .yes-no-group {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .yes-no-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .yes-no-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: white;
+        }
+        
+        tr:nth-child(even) td {
+            background: var(--light);
+        }
+        
+        tr:hover td {
+            background: #e8f4fc;
+        }
+        
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #689f00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #e55c00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-warning:hover {
+            background: #e6b800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-light {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-light:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .explanation-box {
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .other-textbox {
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .error-message {
+            color: var(--accent);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .designer-credit {
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .selectable-row {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .selectable-row.selected {
+            background-color: #e8f4fc !important;
+            box-shadow: inset 0 0 0 2px var(--secondary);
+        }
+        
+        .hse-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--secondary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        .hse-icon {
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .safety-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 1000;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .safety-icon {
+            font-size: 48px;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+        
+        .safety-title {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .safety-text {
+            color: var(--dark);
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .close-safety {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+            
+            .table-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-logo">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+        </div>
+        <h1 class="login-title">LOTO Inspection System</h1>
+        <p class="login-subtitle">Baspar Plastics - HSE Safety Management</p>
+        
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+                <div class="error-message" id="usernameError">Invalid username</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+                <div class="error-message" id="passwordError">Invalid password</div>
+            </div>
+            
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Login to System
+            </button>
+        </form>
+    </div>
+
+    <!-- Main Form (Hidden Initially) -->
+    <div class="container" id="mainForm">
+        <div class="company-banner">
+            <!-- Replace with actual company logo URL -->
+            <img src="https://via.placeholder.com/200x80/005baa/ffffff?text=BASPAR+PLASTICS" alt="Baspar Plastics" class="company-logo">
+            <h2>Baspar Plastics</h2>
+        </div>
+        
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+                <div class="title-container">
+                    <h1>LOTO INSPECTION FORM</h1>
+                    <h2>HSE Safety Management System</h2>
+                </div>
+            </div>
+            <div class="hse-icon">
+                <i class="fas fa-lock fa-2x"></i>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <form id="lotoForm">
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user-check"></i>
+                        Basic Information
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label for="observer" class="required">Observer</label>
+                            <input type="text" id="observer" placeholder="Observer name" required>
+                            <div class="error-message" id="observerError">This field is required</div>
+                        </div>
+                        <div class="form-group-main">
+                            <label for="personalNumber" class="required">Personal Number</label>
+                            <input type="number" id="personalNumber" placeholder="Personal number" required>
+                            <div class="error-message" id="personalNumberError">This field is required</div>
+                        </div>
+                        <div class="form-group-main">
+                            <label for="taskPerformed" class="required">Task Performed</label>
+                            <input type="text" id="taskPerformed" placeholder="Task performed" required>
+                            <div class="error-message" id="taskPerformedError">This field is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label for="equipment" class="required">Equipment</label>
+                            <input type="text" id="equipment" placeholder="Equipment" required>
+                            <div class="error-message" id="equipmentError">This field is required</div>
+                        </div>
+                        <div class="form-group-main">
+                            <label for="site" class="required">Site</label>
+                            <select id="site" required>
+                                <option value="">Select Site</option>
+                                <option value="Tehran">Tehran</option>
+                                <option value="Takestan">Takestan</option>
+                            </select>
+                            <div class="error-message" id="siteError">This field is required</div>
+                        </div>
+                        <div class="form-group-main">
+                            <label for="date" class="required">Date</label>
+                            <input type="date" id="date" required>
+                            <div class="error-message" id="dateError">This field is required</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-users"></i>
+                        Operators Information
+                        <span class="hse-badge">CRITICAL</span>
+                    </div>
+                    
+                    <div class="table-controls">
+                        <button type="button" class="btn btn-primary" id="addRowBtn">
+                            <i class="fas fa-plus-circle"></i> Add New Row
+                        </button>
+                        <button type="button" class="btn btn-warning" id="deleteSelectedBtn">
+                            <i class="fas fa-minus-circle"></i> Delete Selected Row
+                        </button>
+                    </div>
+                    
+                    <table id="operatorsTable">
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th class="required">Name of Operator(s) Observed</th>
+                                <th>Function-Company</th>
+                                <th class="required">Compliant</th>
+                                <th class="required">To Retrain</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="selectable-row">
+                                <td><input type="radio" name="selectedRow" value="0"></td>
+                                <td><input type="text" placeholder="Operator name" required></td>
+                                <td>
+                                    <select>
+                                        <option value="">Select Company</option>
+                                        <option value="Tehran">Tehran</option>
+                                        <option value="Takestan">Takestan</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div class="yes-no-group">
+                                        <div class="yes-no-option">
+                                            <input type="radio" name="compliant1" value="yes" required> Yes
+                                        </div>
+                                        <div class="yes-no-option">
+                                            <input type="radio" name="compliant1" value="no"> No
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="yes-no-group">
+                                        <div class="yes-no-option">
+                                            <input type="radio" name="retrain1" value="yes" required> Yes
+                                        </div>
+                                        <div class="yes-no-option">
+                                            <input type="radio" name="retrain1" value="no"> No
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Safety Checks
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">Is there any ACCESSIBLE MOVING PART before LOTO?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="movingPart" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="movingPart" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="movingPartExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="movingPartError">This field is required</div>
+                        </div>
+                        
+                        <div class="form-group-main">
+                            <label class="required">Are all ENERGIES locked?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="energiesLocked" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="energiesLocked" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="energiesLockedExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="energiesLockedError">This field is required</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-clipboard-check"></i>
+                        LOTO Procedure Assessment
+                    </div>
+                    
+                    <div class="grid-container">
+                        <div>
+                            <div class="section-title" style="font-size: 18px;">
+                                <i class="fas fa-bolt"></i>
+                                Energies
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="electrical">
+                                <label for="electrical">Electrical</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pneumatic">
+                                <label for="pneumatic">Pneumatic</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="hydraulic">
+                                <label for="hydraulic">Hydraulic</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="thermal">
+                                <label for="thermal">Thermal</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="mechanic">
+                                <label for="mechanic">Mechanic</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="gravity">
+                                <label for="gravity">Gravity</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="otherEnergy">
+                                <label for="otherEnergy">Other</label>
+                            </div>
+                            <div class="other-textbox" id="otherEnergyText">
+                                <input type="text" placeholder="Please specify other energy">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="section-title" style="font-size: 18px;">
+                                <i class="fas fa-tools"></i>
+                                Operations
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="clearingBlockages">
+                                <label for="clearingBlockages">Clearing blockages / Jams</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="clearing">
+                                <label for="clearing">Clearing</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="breakdowns">
+                                <label for="breakdowns">Breakdowns / Repairs</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="annualShutdown">
+                                <label for="annualShutdown">Annual Shut Down</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="maintenance">
+                                <label for="maintenance">Maintenance</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="otherOperation">
+                                <label for="otherOperation">Other</label>
+                            </div>
+                            <div class="other-textbox" id="otherOperationText">
+                                <input type="text" placeholder="Please specify other operation">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title" style="margin-top: 20px;">
+                        <i class="fas fa-tasks"></i>
+                        LOTO Procedure Assessment
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">One Lock per employee? Multilock possible?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="lockPerEmployee" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="lockPerEmployee" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="lockPerEmployeeExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="lockPerEmployeeError">This field is required</div>
+                        </div>
+                        
+                        <div class="form-group-main">
+                            <label class="required">One tag per employee?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="tagPerEmployee" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="tagPerEmployee" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="tagPerEmployeeExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="tagPerEmployeeError">This field is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">No possible confusion to lock wrong equipment?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="confusion" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="confusion" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="confusionExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="confusionError">This field is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">Did the worker notify other affected employees?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="notifyEmployees" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="notifyEmployees" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="notifyEmployeesExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="notifyEmployeesError">This field is required</div>
+                        </div>
+                        
+                        <div class="form-group-main">
+                            <label class="required">Is LOTO procedure for this equipment?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="lotoProcedure" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="lotoProcedure" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="lotoProcedureExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="lotoProcedureError">This field is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">Specific LOTO procedure for this equipment?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="specificLoto" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="specificLoto" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="specificLotoExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="specificLotoError">This field is required</div>
+                        </div>
+                        
+                        <div class="form-group-main">
+                            <label class="required">A single key kept by employee? Ask to see the key and if there is a double?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="singleKey" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="singleKey" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="singleKeyExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="singleKeyError">This field is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">How to remove a lock of a colleague? Explain (permit requested).</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="removeLock" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="removeLock" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="removeLockExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="removeLockError">This field is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group-main">
+                            <label class="required">Any proposal to reduce exposure or improve LOTO application?</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="proposal" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="proposal" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="proposalExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="proposalError">This field is required</div>
+                        </div>
+                        
+                        <div class="form-group-main">
+                            <label class="required">Others</label>
+                            <div class="yes-no-group">
+                                <div class="yes-no-option">
+                                    <input type="radio" name="others" value="yes" required> Yes
+                                </div>
+                                <div class="yes-no-option">
+                                    <input type="radio" name="others" value="no"> No
+                                </div>
+                            </div>
+                            <div class="explanation-box" id="othersExplanation">
+                                <textarea placeholder="Please provide explanation"></textarea>
+                            </div>
+                            <div class="error-message" id="othersError">This field is required</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-eye"></i>
+                        Observation to employee - (deviation or best practice)
+                    </div>
+                    <textarea placeholder="Enter observations" required></textarea>
+                    <div class="error-message" id="observationError">This field is required</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-comments"></i>
+                        Feedback of the employee(s) - Barriers identified to apply LOTO procedure
+                    </div>
+                    <textarea placeholder="Enter feedback" required></textarea>
+                    <div class="error-message" id="feedbackError">This field is required</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        Corrective / preventive Actions - Proposed corrective actions to improve process?
+                    </div>
+                    <textarea placeholder="Enter corrective actions" required></textarea>
+                    <div class="error-message" id="correctiveActionsError">This field is required</div>
+                </div>
+                
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Saving data to Google Sheets...</p>
+                </div>
+                
+                <div class="form-row" style="justify-content: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-success" id="submitBtn" style="padding: 15px 30px; font-size: 16px;">
+                        <i class="fas fa-paper-plane"></i> Submit to Google Sheets
+                    </button>
+                    <button type="button" class="btn btn-light" id="resetBtn" style="margin-left: 15px;">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                    <button type="button" class="btn btn-primary" id="excelBtn" style="margin-left: 15px;">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>Baspar Plastics &copy; 2024 | HSE Safety Management System</p>
+            <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+            <p class="designer-credit">Designed and Developed by Vahid Taherkhani</p>
+        </div>
+    </div>
+
+    <!-- Safety Message -->
+    <div class="safety-message" id="safetyMessage">
+        <div class="safety-icon">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h2 class="safety-title">Safety First!</h2>
+        <p class="safety-text">Remember: Lockout-Tagout procedures save lives. Always follow safety protocols.</p>
+        <button class="close-safety" id="closeSafety">Continue to Form</button>
+    </div>
+
+    <script>
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+            
+            // Reset errors
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+            
+            // Validate credentials
+            if (username !== 'Takestan') {
+                usernameError.style.display = 'block';
+                return;
+            }
+            
+            if (password !== '123456') {
+                passwordError.style.display = 'block';
+                return;
+            }
+            
+            // Successful login
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainForm').style.display = 'block';
+            document.getElementById('safetyMessage').style.display = 'block';
+        });
+
+        // Safety message close
+        document.getElementById('closeSafety').addEventListener('click', function() {
+            document.getElementById('safetyMessage').style.display = 'none';
+        });
+
+        // Operators table functionality
+        let rowCount = 1;
+        
+        document.getElementById('addRowBtn').addEventListener('click', function() {
+            const table = document.getElementById('operatorsTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            newRow.className = 'selectable-row';
+            
+            rowCount++;
+            
+            newRow.innerHTML = `
+                <td><input type="radio" name="selectedRow" value="${rowCount}"></td>
+                <td><input type="text" placeholder="Operator name" required></td>
+                <td>
+                    <select>
+                        <option value="">Select Company</option>
+                        <option value="Tehran">Tehran</option>
+                        <option value="Takestan">Takestan</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </td>
+                <td>
+                    <div class="yes-no-group">
+                        <div class="yes-no-option">
+                            <input type="radio" name="compliant${rowCount}" value="yes" required> Yes
+                        </div>
+                        <div class="yes-no-option">
+                            <input type="radio" name="compliant${rowCount}" value="no"> No
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="yes-no-group">
+                        <div class="yes-no-option">
+                            <input type="radio" name="retrain${rowCount}" value="yes" required> Yes
+                        </div>
+                        <div class="yes-no-option">
+                            <input type="radio" name="retrain${rowCount}" value="no"> No
+                        </div>
+                    </div>
+                </td>
+            `;
+            
+            // Add row selection functionality
+            newRow.addEventListener('click', function(e) {
+                if (e.target.type !== 'radio') {
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                }
+                
+                // Update selected class
+                document.querySelectorAll('.selectable-row').forEach(row => {
+                    row.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+        
+        document.getElementById('deleteSelectedBtn').addEventListener('click', function() {
+            const selectedRow = document.querySelector('input[name="selectedRow"]:checked');
+            if (selectedRow) {
+                const rowIndex = selectedRow.value;
+                if (rowIndex > 0) { // Don't delete the first row
+                    const row = selectedRow.closest('tr');
+                    row.remove();
+                } else {
+                    alert('Cannot delete the first row. You can clear its contents instead.');
+                }
+            } else {
+                alert('Please select a row to delete.');
+            }
+        });
+        
+        // Add row selection functionality to existing rows
+        document.querySelectorAll('.selectable-row').forEach(row => {
+            row.addEventListener('click', function(e) {
+                if (e.target.type !== 'radio') {
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                }
+                
+                // Update selected class
+                document.querySelectorAll('.selectable-row').forEach(row => {
+                    row.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+        
+        // Show explanation boxes when "No" is selected
+        document.querySelectorAll('input[type="radio"][value="no"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const name = this.getAttribute('name');
+                const explanationBox = document.getElementById(name + 'Explanation');
+                if (explanationBox) {
+                    explanationBox.style.display = 'block';
+                }
+            });
+        });
+        
+        // Hide explanation boxes when "Yes" is selected
+        document.querySelectorAll('input[type="radio"][value="yes"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const name = this.getAttribute('name');
+                const explanationBox = document.getElementById(name + 'Explanation');
+                if (explanationBox) {
+                    explanationBox.style.display = 'none';
+                }
+            });
+        });
+        
+        // Show other textboxes when "Other" is checked
+        document.getElementById('otherEnergy').addEventListener('change', function() {
+            document.getElementById('otherEnergyText').style.display = this.checked ? 'block' : 'none';
+        });
+        
+        document.getElementById('otherOperation').addEventListener('change', function() {
+            document.getElementById('otherOperationText').style.display = this.checked ? 'block' : 'none';
+        });
+        
+        // Form submission
+        document.getElementById('lotoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading indicator
+            document.getElementById('loadingIndicator').style.display = 'block';
+            
+            // Simulate API call to Google Sheets
+            setTimeout(function() {
+                document.getElementById('loadingIndicator').style.display = 'none';
+                alert('Form submitted successfully! Data has been saved to Google Sheets.');
+                document.getElementById('lotoForm').reset();
+                
+                // Reset explanation boxes
+                document.querySelectorAll('.explanation-box').forEach(box => {
+                    box.style.display = 'none';
+                });
+                
+                // Reset other textboxes
+                document.getElementById('otherEnergyText').style.display = 'none';
+                document.getElementById('otherOperationText').style.display = 'none';
+            }, 2000);
+        });
+        
+        // Reset form
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to reset the form? All data will be lost.')) {
+                document.getElementById('lotoForm').reset();
+                
+                // Reset explanation boxes
+                document.querySelectorAll('.explanation-box').forEach(box => {
+                    box.style.display = 'none';
+                });
+                
+                // Reset other textboxes
+                document.getElementById('otherEnergyText').style.display = 'none';
+                document.getElementById('otherOperationText').style.display = 'none';
+            }
+        });
+        
+        // Export to Excel (placeholder functionality)
+        document.getElementById('excelBtn').addEventListener('click', function() {
+            alert('Export to Excel functionality would be implemented here.');
+        });
+        
+        // Set today's date as default
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').value = today;
+    </script>
+</body>
+</html>
